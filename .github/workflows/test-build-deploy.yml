@@ -1,0 +1,33 @@
+name: CI
+
+on: 
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: clone code
+        run: echo "clone code"
+  test:
+    runs-on: ubuntu-latest
+    needs: code
+    steps:
+      - name: test code
+        run: echo "test code"
+  build:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: build code
+        run: echo "build code"
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: deploy code
+        run: echo "deploy code"
